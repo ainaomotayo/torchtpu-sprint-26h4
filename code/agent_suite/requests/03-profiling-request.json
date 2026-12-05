@@ -1,0 +1,19 @@
+{
+  "prompt": "Profile the running gpt-oss-20b server at the peak-throughput point of the 8k/1k baseline sweep, the prefill-heavy regime, and rank the bottlenecks for time to first token and output throughput. Report hot ops with their fusion context and call shapes, and say which devices the trace covers.",
+  "run_id": "20261130T120000Z-5a0e7c3b9d21",
+  "server": {
+    "job_id": "golden-gpt-serve-baseline",
+    "port": 8000,
+    "load": "random prompts, input 8192 tokens, output 1024 tokens, at the sweep's peak concurrency, prefix caching off",
+    "serving_config": {
+      "deployments_json": "/home/you/.tpu-agent-suite/runs/20261130T120000Z-5a0e7c3b9d21/artifacts/tpu-model-onboarding/inference/deployments.json",
+      "launch_recipe": "/home/you/.tpu-agent-suite/runs/20261130T120000Z-5a0e7c3b9d21/artifacts/tpu-model-onboarding/inference/launch_vllm.sh"
+    }
+  },
+  "fields": [
+    "duty_cycle_percent",
+    "mxu_utilization_percent",
+    "step_time_ms"
+  ],
+  "top_ops": 10
+}

@@ -1,0 +1,46 @@
+{
+  "prompt": "Turn the fused residual RMSNorm + SwiGLU reference at base_kernel_path into a Pallas TPU kernel for v7x and tune its row block size. It is an XLA-generated fusion in the served graph, not a custom call, so the base kernel is an extracted PyTorch reference. The per-call device times are placeholders here: copy them from the profiling result's hot_ops rows in a live run.",
+  "run_id": "20261130T120000Z-5a0e7c3b9d21",
+  "base_kernel_path": "code/agent_suite/base_kernel.py",
+  "input_language": "pytorch",
+  "target_op": "rms norm + swiglu mlp",
+  "fusion_context": {
+    "fusion": "fusion.rmsnorm_swiglu",
+    "fused_with": ["add", "rsqrt", "multiply", "dot", "logistic"],
+    "source": "empty in trace",
+    "per_call_us": "copy from profiling-result hot_ops row",
+    "profiling_report": "/home/you/.tpu-agent-suite/runs/20261130T120000Z-5a0e7c3b9d21/artifacts/tpu-diagnostics/report.md"
+  },
+  "served_calls": {
+    "cases": [
+      {
+        "label": "decode / fusion.rmsnorm_swiglu",
+        "phase": "decode",
+        "call_shapes": {
+          "operands": ["bf16[32,1024]", "bf16[32,1024]", "bf16[1,1024]", "bf16[1024,2048]", "bf16[1024,2048]"],
+          "outputs": ["bf16[32,2048]"]
+        },
+        "per_call_us": "copy from profiling-result hot_ops row",
+        "load": "in/out 1024/1024, concurrency 32"
+      },
+      {
+        "label": "prefill / fusion.rmsnorm_swiglu",
+        "phase": "prefill",
+        "call_shapes": {
+          "operands": ["bf16[2048,1024]", "bf16[2048,1024]", "bf16[1,1024]", "bf16[1024,2048]", "bf16[1024,2048]"],
+          "outputs": ["bf16[2048,2048]"]
+        },
+        "per_call_us": "copy from profiling-result hot_ops row",
+        "load": "in/out 1024/1024, concurrency 32"
+      }
+    ],
+    "profiling_report": "/home/you/.tpu-agent-suite/runs/20261130T120000Z-5a0e7c3b9d21/artifacts/tpu-diagnostics/report.md"
+  },
+  "serving_config": {
+    "deployments_json": "/home/you/.tpu-agent-suite/runs/20261130T120000Z-5a0e7c3b9d21/artifacts/tpu-model-onboarding/inference/deployments.json",
+    "launch_recipe": "/home/you/.tpu-agent-suite/runs/20261130T120000Z-5a0e7c3b9d21/artifacts/tpu-model-onboarding/inference/launch_vllm.sh"
+  },
+  "max_iterations": 5,
+  "atol": 0.02,
+  "rtol": 0.02
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Run iteration 1 of the self-refinement loop on the base kernel: plan block_rows against the scoped VMEM limit, implement, test against the golden capture, autotune, and profile.",
+  "run_id": "20261130T120000Z-5a0e7c3b9d21",
+  "work_dir": "/home/you/.tpu-agent-suite/runs/20261130T120000Z-5a0e7c3b9d21/artifacts/tpu-kernel-development/k01",
+  "iteration": 1,
+  "base_kernel_path": "code/agent_suite/base_kernel.py"
+}

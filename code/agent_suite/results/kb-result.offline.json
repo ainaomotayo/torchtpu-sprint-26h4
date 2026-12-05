@@ -1,0 +1,33 @@
+{
+  "status": "cited-only",
+  "summary": "vmem, pallas-double-buffer: nothing kept to serve. 2 url(s) cited but not read, because crawling was off: pallas-tpu-details, pallas-pipelining. Nothing on them is established.",
+  "sources": [],
+  "references": [
+    {
+      "url": "https://docs.jax.dev/en/latest/pallas/tpu/details.html",
+      "authority": "vendor-docs"
+    },
+    {
+      "url": "https://docs.jax.dev/en/latest/pallas/tpu/pipelining.html",
+      "authority": "vendor-docs"
+    }
+  ],
+  "matched": [
+    "vmem",
+    "pallas-double-buffer"
+  ],
+  "suggestions": {},
+  "unmatched": [],
+  "not_read": [
+    {
+      "source": "https://docs.jax.dev/en/latest/pallas/tpu/details.html",
+      "entry": "pallas-tpu-details",
+      "keyword": "vmem"
+    },
+    {
+      "source": "https://docs.jax.dev/en/latest/pallas/tpu/pipelining.html",
+      "entry": "pallas-pipelining",
+      "keyword": "pallas-double-buffer"
+    }
+  ]
+}

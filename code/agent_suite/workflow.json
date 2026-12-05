@@ -1,0 +1,90 @@
+{
+  "description": "Part 5 ladder: which tpu-agent-suite request each step sends, the schema it must satisfy, and the sample-code function that does the same check by hand. Read by run_workflow.py.",
+  "suite": {
+    "name": "tpu-agent-suite",
+    "version": "0.7.0",
+    "schemas_source": "package/schemas/ in github.com/google-pytorch/tpu-agent-suite at 0.7.0 (Apache-2.0); vendored copies in ./schemas",
+    "run_id": "20261130T120000Z-5a0e7c3b9d21"
+  },
+  "steps": [
+    {
+      "step": "kb",
+      "persona": "Setup / Librarian",
+      "agent": "tpu-knowledge-base",
+      "request": "requests/01-kb-request.json",
+      "schema": "kb-request.json",
+      "result_schema": "kb-result.json",
+      "captured_result": "results/kb-result.offline.json",
+      "in_release_build": true,
+      "sample_wiring": [
+        "code/sample_01_torchtpu_execution_xprof_and_pallas.py::inspect_tpu_environment",
+        "code/sample_01_torchtpu_execution_xprof_and_pallas.py::roofline_ridge_point"
+      ],
+      "cpu_checkable": "the captured kb-result validates; the sample's own spec table and ridge points",
+      "handoff_artifact": "kb-result: status, references, matched/unmatched keys"
+    },
+    {
+      "step": "onboard",
+      "persona": "Migration / Onboarding / Architect",
+      "agent": "tpu-model-onboarding",
+      "request": "requests/02-onboarding-request.json",
+      "schema": "onboarding-request.json",
+      "result_schema": "onboarding-result.json",
+      "in_release_build": true,
+      "sample_wiring": [
+        "code/sample_01_torchtpu_execution_xprof_and_pallas.py::cpu_vs_tpu_parity",
+        "code/sample_02_vllm_sglang_agentic_serving_and_raiden.py::verify_cpu_vs_tpu_serving_parity"
+      ],
+      "cpu_checkable": "module-level max_rel parity (compare_parity.py rule, 5% tolerance), cpu_vs_tpu_parity, and the serving parity gate against a mock endpoint",
+      "handoff_artifact": "parity_report.json and onboarding-result.parity_verdict (PASS | FAIL | UNVERIFIED | not_run)"
+    },
+    {
+      "step": "profile",
+      "persona": "Reliability / Diagnostics / Mechanic",
+      "agent": "tpu-diagnostics",
+      "request": "requests/03-profiling-request.json",
+      "schema": "profiling-request.json",
+      "in_release_build": true,
+      "sample_wiring": [
+        "code/sample_01_torchtpu_execution_xprof_and_pallas.py::run_xprof_trace"
+      ],
+      "cpu_checkable": "the capture path writes a trace directory; reading .xplane.pb with xprof is tpu-diagnostics' job on a TPU host",
+      "handoff_artifact": "profiling-result.traces[].levers (kind, share_pct, source_file, next_step) and the report path"
+    },
+    {
+      "step": "roofline",
+      "persona": "Performance Tuning / Specialist (modelling)",
+      "agent": "tpu-roofline",
+      "request": "requests/04-roofline-request.json",
+      "schema": "roofline-request.json",
+      "result_schema": "roofline-result.json",
+      "in_release_build": false,
+      "release_note": "tpu-roofline is in the repository but no released skill delegates to it in 0.7.0; the same scripts ship with the experimental roofline-analysis skill (package.experimental.json).",
+      "sample_wiring": [
+        "code/sample_01_torchtpu_execution_xprof_and_pallas.py::roofline_ridge_point",
+        "code/sample_03_torchtitan_simple_fsdp_scan_and_ray_grpo.py::compute_mfu"
+      ],
+      "cpu_checkable": "all of it: modelled FLOPs, bytes and intensity versus the ridge; MFU arithmetic",
+      "handoff_artifact": "roofline-result.json with provenance 'modeled'"
+    },
+    {
+      "step": "kernel",
+      "persona": "Performance Tuning / Specialist",
+      "agent": "tpu-kernel-development",
+      "request": "requests/05-kernel-request.json",
+      "schema": "kernel-request.json",
+      "result_schema": "kernel-result.json",
+      "in_release_build": true,
+      "inner_request": "requests/06-kernel-worker-request.json",
+      "inner_schema": "kernel-worker-request.json",
+      "sample_wiring": [
+        "code/sample_01_torchtpu_execution_xprof_and_pallas.py::plan_pallas_tiles",
+        "code/sample_01_torchtpu_execution_xprof_and_pallas.py::register_and_verify_pallas_kernel",
+        "code/agent_suite/base_kernel.py::computation"
+      ],
+      "cpu_checkable": "the bounded hypothesis/experiment/result loop over block_rows against the scoped VMEM limit, plus reference (or Pallas interpret-mode) correctness; latency needs a TPU",
+      "placeholders": "fusion_context.per_call_us and served_calls[].per_call_us are placeholder strings; in a live run tpu-agent copies them verbatim from the profiling result",
+      "handoff_artifact": "journal.jsonl / experiment.md and, on TPU, kernel-result (best_kernel_artifact, baseline_latency_ms, best_latency_ms, speedup_factor, baseline_verified)"
+    }
+  ]
+}

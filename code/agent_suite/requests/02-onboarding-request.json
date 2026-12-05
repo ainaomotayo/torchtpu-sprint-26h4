@@ -1,0 +1,10 @@
+{
+  "prompt": "Onboard openai/gpt-oss-20b (https://huggingface.co/openai/gpt-oss-20b) as a vLLM inference server on Cloud TPU with the torch_tpu backend, in serving mode. Run the numerical parity check against the model's own PyTorch path on CPU before reporting the endpoint. Baseline only: do not tune. Return output_files.deployments_json and output_files.launch_recipe.",
+  "run_id": "20261130T120000Z-5a0e7c3b9d21",
+  "model": {
+    "model_id": "openai/gpt-oss-20b",
+    "task": "text-generation"
+  },
+  "mode": "inference",
+  "checkpoint_bucket": "gs://your-bucket/tpu-agent-checkpoints"
+}
